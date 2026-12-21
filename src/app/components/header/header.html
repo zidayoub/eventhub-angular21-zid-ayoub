@@ -1,0 +1,18 @@
+<header class="header">
+  <div class="container inner">
+    <a routerLink="/events" class="brand">
+      <span class="logo" aria-hidden="true">EH</span>
+      <span>EventHub</span>
+    </a>
+
+    <nav aria-label="Menu principal">
+      <a routerLink="/events" routerLinkActive="active" ariaCurrentWhenActive="page">
+        Événements
+        @if (favoritesCount() > 0) {
+          <span class="count" title="Nombre de favoris">★ {{ favoritesCount() }}</span>
+        }
+      </a>
+      <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">À propos</a>
+    </nav>
+  </div>
+</header>

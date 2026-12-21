@@ -1,0 +1,39 @@
+<article class="card" [class.active]="favorite()">
+  <div class="media">
+    <img [src]="event().imageUrl" [alt]="event().title" loading="lazy" />
+    <span class="badge">{{ event().category | uppercase }}</span>
+    @if (event().price === 0) {
+      <span class="free">Gratuit</span>
+    }
+  </div>
+
+  <div class="body">
+    <h2>{{ event().title }}</h2>
+    <p class="meta">📅 {{ event().date | date: 'EEEE d MMMM y' }}</p>
+    <p class="meta">📍 {{ event().place }}</p>
+    <p class="price">
+      @if (event().price === 0) {
+        Entrée libre
+      } @else {
+        {{ event().price | currency: 'TND' : 'symbol' : '1.0-2' }}
+      }
+    </p>
+  </div>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="fav-btn"
+      [class.active]="favorite()"
+      [attr.aria-pressed]="favorite()"
+      (click)="onToggleFavorite()"
+    >
+      @if (favorite()) {
+        ★ Retirer des favoris
+      } @else {
+        ☆ Ajouter aux favoris
+      }
+    </button>
+    <a class="details-link" [routerLink]="['/events', event().id]">Voir les détails →</a>
+  </div>
+</article>
