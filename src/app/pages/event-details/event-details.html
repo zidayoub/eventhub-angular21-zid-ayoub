@@ -1,1 +1,49 @@
-<p>event-details works!</p>
+<a routerLink="/events" class="back">← Retour aux événements</a>
+
+@if (event(); as e) {
+  <article class="details">
+    <img class="cover" [src]="e.imageUrl" [alt]="e.title" />
+
+    <div class="content">
+      <span class="badge">{{ e.category | uppercase }}</span>
+      <h1>{{ e.title }}</h1>
+
+      <dl class="infos">
+        <div>
+          <dt>Date</dt>
+          <dd class="capitalize">{{ e.date | date: 'fullDate' }}</dd>
+        </div>
+        <div>
+          <dt>Lieu</dt>
+          <dd>{{ e.place }}</dd>
+        </div>
+        <div>
+          <dt>Prix</dt>
+          <dd>
+            @if (e.price === 0) {
+              Gratuit
+            } @else {
+              {{ e.price | currency: 'TND' : 'symbol' : '1.0-2' }}
+            }
+          </dd>
+        </div>
+      </dl>
+
+      <p class="description">{{ e.description }}</p>
+
+      <button type="button" class="btn" [class.secondary]="isFavorite()" (click)="toggleFavorite()">
+        @if (isFavorite()) {
+          ★ Retirer des favoris
+        } @else {
+          ☆ Ajouter aux favoris
+        }
+      </button>
+    </div>
+  </article>
+} @else {
+  <section class="not-found">
+    <h1>Événement introuvable</h1>
+    <p>Aucun événement ne correspond à l'identifiant « {{ id() }} ».</p>
+    <a routerLink="/events" class="btn">Voir tous les événements</a>
+  </section>
+}

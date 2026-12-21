@@ -1,1 +1,22 @@
-<p>about works!</p>
+<section class="about">
+  <h1>À propos d'EventHub</h1>
+  <p>
+    EventHub présente les activités de notre association étudiante : ateliers, conférences,
+    rencontres et compétitions. L'objectif est simple : retrouver rapidement une activité,
+    consulter ses informations et garder de côté celles qui vous intéressent.
+  </p>
+
+  <h2>Ce que vous pouvez faire</h2>
+  <ul>
+    @for (feature of features; track feature) {
+      <li>{{ feature }}</li>
+    }
+  </ul>
+
+  <p class="note">
+    Cette page est chargée en <strong>lazy loading</strong> : son code n'est téléchargé
+    qu'à la première visite de <code>/about</code>.
+  </p>
+
+  <a routerLink="/events" class="btn">Découvrir les événements</a>
+</section>
