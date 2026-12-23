@@ -1,0 +1,75 @@
+<section class="intro">
+  <div>
+    <h1>Nos événements</h1>
+    <p class="muted">
+      {{ filteredEvents().length }} événement(s) affiché(s) sur {{ events().length }}
+    </p>
+  </div>
+  <div class="fav-counter" [class.has-favs]="favoritesCount() > 0">
+    ★ Favoris : <strong>{{ favoritesCount() }}</strong>
+  </div>
+</section>
+
+<section class="filters" aria-label="Filtres">
+  <div class="chips" role="group" aria-label="Catégorie">
+    @for (category of categories(); track category) {
+      <button
+        type="button"
+        class="chip"
+        [class.active]="selectedCategory() === category"
+        [attr.aria-pressed]="selectedCategory() === category"
+        (click)="selectCategory(category)"
+      >
+        {{ category }}
+      </button>
+    }
+  </div>
+
+  <div class="filter-row">
+    <input
+      type="search"
+      class="search"
+      placeholder="Rechercher un titre ou un lieu…"
+      [value]="search()"
+      (input)="onSearch($any($event.target).value)"
+      aria-label="Rechercher"
+    />
+    <label class="toggle">
+      <input
+        type="checkbox"
+        [checked]="onlyFavorites()"
+        (change)="onlyFavorites.set($any($event.target).checked)"
+      />
+      Favoris uniquement
+    </label>
+    <button type="button" class="link-btn" (click)="resetFilters()">Réinitialiser</button>
+  </div>
+</section>
+
+<section class="grid">
+  @for (event of filteredEvents(); track event.id) {
+    <app-event-card
+      [event]="event"
+      [favorite]="isFavorite(event.id)"
+      (favoriteToggled)="toggleFavorite($event)"
+    />
+  } @empty {
+    <div class="empty">
+      <p>Aucun événement disponible</p>
+      @if (events().length > 0) {
+        <button type="button" class="btn" (click)="resetFilters()">Réinitialiser les filtres</button>
+      } @else {
+        <button type="button" class="btn" (click)="restoreList()">Recharger les événements</button>
+      }
+    </div>
+  }
+</section>
+
+<footer class="demo-tools">
+  <span class="muted">Outils de test :</span>
+  @if (events().length > 0) {
+    <button type="button" class="link-btn" (click)="clearList()">Vider la liste</button>
+  } @else {
+    <button type="button" class="link-btn" (click)="restoreList()">Recharger la liste</button>
+  }
+</footer>

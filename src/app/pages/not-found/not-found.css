@@ -1,0 +1,21 @@
+.nf {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.code {
+  margin: 0;
+  font-size: clamp(4rem, 15vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--primary);
+  opacity: 0.25;
+}
+
+.nf h1 {
+  margin: 0.5rem 0;
+}
+
+.nf .muted {
+  margin-bottom: 1.5rem;
+}
