@@ -20,8 +20,8 @@ Le projet utilise l'architecture **standalone** (sans NgModule) et la détection
 
 ```bash
 # 1. Cloner le dépôt
-git clone URL_DU_DEPOT
-cd eventhub-votre-nom
+git clone https://github.com/zidayoub/eventhub-angular21-zid-ayoub.git
+cd eventhub-angular21-zid-ayoub
 
 # 2. Installer les dépendances
 npm install
@@ -32,7 +32,7 @@ ng serve        # ou : npm start
 
 Ouvrir ensuite <http://localhost:4200/> : l'application redirige automatiquement vers `/events`.
 
-Build de production : `ng build` (résultat dans `dist/eventhub-votre-nom/`).
+Build de production : `ng build` (résultat dans `dist/eventhub-ayoub-zid/`).
 
 ## Structure des composants
 
@@ -115,4 +115,4 @@ src/app/
 
 ## Auteur
 
-Nom Prénom — mini-projet Angular 21.
+Ayoub Zid — mini-projet Angular 21.

@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "eventhub-votre-nom": {
+    "eventhub-ayoub-zid": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:class": {
@@ -81,10 +81,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "eventhub-votre-nom:build:production"
+              "buildTarget": "eventhub-ayoub-zid:build:production"
             },
             "development": {
-              "buildTarget": "eventhub-votre-nom:build:development"
+              "buildTarget": "eventhub-ayoub-zid:build:development"
             }
           },
           "defaultConfiguration": "development"
